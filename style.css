@@ -130,7 +130,7 @@ body {
 
 .add-btn {
   padding: 12px 24px;
-  background: linear-gradient(135deg, #f97316, #ea580c);
+  background: linear-gradient(135deg, rgb(185, 168, 172), rgb(92, 21, 57));
   color: #fff;
   border: none;
   border-radius: 10px;

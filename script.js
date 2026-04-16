@@ -9,7 +9,19 @@ const weekRangeText = document.getElementById('weekRangeText');
 const prevWeekBtn = document.getElementById('prevWeekBtn');
 const nextWeekBtn = document.getElementById('nextWeekBtn');
 
-let todos = JSON.parse(localStorage.getItem('todos')) || [];
+function loadTodos() {
+  try {
+    const raw = localStorage.getItem('todos');
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    localStorage.removeItem('todos');
+    return [];
+  }
+}
+
+let todos = loadTodos();
 let currentFilter = 'all';
 let selectedDate = getDateKey(new Date());
 let currentWeekStart = getMonday(new Date());
